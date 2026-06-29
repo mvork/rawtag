@@ -1,0 +1,6 @@
+periodic_checkpoint:
+  every_n_epochs: 5
+  save_top_k: -1
+  dirpath: "checkpoints/"
+  filename: "epoch-{epoch:03d}"
+  verbose: True

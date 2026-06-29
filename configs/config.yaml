@@ -1,0 +1,89 @@
+# @package _global_
+defaults:
+  - _self_
+  - experiment: base # Specifies model and pipeline, equivalent to next two lines
+  # - model: isotropic # Model backbone
+  # - pipeline: cifar # Specifies collection of configs, equivalent to next 5 lines
+  # Pipelines should specify /loader, /dataset, /task, /encoder, /decoder (ideally in that order)
+  # # - loader: default # Dataloader (e.g. handles batches)
+  # # - dataset: cifar # Defines the data (x and y pairs)
+  # # - task: multiclass_classification # Defines loss and metrics
+  # # - encoder: null # Interface between data and model
+  # # - decoder: null # Interface between model and targets
+  - callbacks: 
+      - base
+      - checkpoint
+      - rich # RichProgressBar and RichModelSummary
+
+# additional arguments used to configure the training loop
+# most of these set combinations of options in the PL trainer, add callbacks, or add features to the optimizer
+train:
+  seed: 0
+  name: null # optional name for the run to make logging easier
+  interval: ??? # should be specified by scheduler. Also used by LR monitor
+  monitor: ??? # should be specified by pipeline. Used by scheduler (plateau) and checkpointer
+  mode: ??? # should be specified by pipeline. Used by scheduler (plateau) and checkpointer
+  ema: 0.0 # moving average model for validation # TODO move into callback
+  test: False # test after training
+  debug: False # special settings to make debugging more convenient
+  ignore_warnings: False # disable python warnings
+
+  # these control state passing between batches
+  state:
+    mode: null
+    n_context: 0 # How many steps to use as memory context
+    n_context_eval: ${.n_context} 
+
+  ckpt: null
+
+  optimizer_param_grouping:
+    bias_weight_decay: False
+    normalization_weight_decay: False
+
+  disable_dataset: False
+  validate_at_start: false
+  component_hparams:
+    mamba:
+      lr: 2e-4
+      weight_decay: 0.01
+
+  pretrained_model_path: null # path to pretrained model
+  pretrained_model_strict_load: true # whether to load the pretrained model
+    _name_: null
+  post_init_hook:
+    _name_: null
+
+  layer_decay: 
+    _name_: null
+    decay: 0.7
+
+  track_grad_norms: False
+
+cross_res: # cross-resolution evaluation
+  enabled: false
+  ckpt: null            # path to the source-resolution checkpoint
+  source_sr: 16000      # training sample rate
+  target_sr: 8000       # evaluation/target sample rate
+  clip_seconds: null    # optional clip duration override
+  eval_dataset: null    # optional dict deep-merged into config.dataset for eval only
+  ootb: true            # run the zero-shot test at target_sr before any fine-tuning
+  finetune_epochs: 0    
+  recalibrate_bn: false # before the OOTB test, refresh BatchNorm running stats on target_sr data
+  recalibrate_batches: 100
+
+tolerance:
+  logdir: ./resume
+  id: null # must be set to resume training on preemption
+
+wandb:
+  project: rawtag
+  name: ${hydra:runtime.choices.experiment}
+  entity: null
+  job_type: training
+  mode: online # choices=['online', 'offline', 'disabled']
+  save_dir: "."
+  id: null # pass correct id to resume experiment!
+
+hydra:
+  run:
+    dir: ./outputs/${now:%Y-%m-%d}/${now:%H-%M-%S-%f}

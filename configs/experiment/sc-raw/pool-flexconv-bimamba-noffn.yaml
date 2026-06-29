@@ -1,0 +1,33 @@
+# @package _global_
+defaults:
+  - sc-raw/default
+  - /arch: pool-flexconv-bimamba
+  - _self_
+
+dataset:
+  all_classes: true
+
+train:
+  component_hparams:
+    flexconv:
+      lr: 0.02
+      weight_decay: 1e-6
+    mamba:
+      lr: 0.01
+      weight_decay: 1e-4
+
+model:
+  layer:
+    l_max: 16000
+
+optimizer:
+  lr: 0.02
+  weight_decay: 1e-6
+
+trainer:
+  max_epochs: 40
+  gradient_clip_val: 1.0
+
+scheduler:
+  num_warmup_steps: 3060
+  num_training_steps: 61200

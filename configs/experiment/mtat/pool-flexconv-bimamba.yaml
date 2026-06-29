@@ -1,0 +1,33 @@
+# @package _global_
+defaults:
+  - mtat/default
+  - /arch: pool-flexconv-bimamba
+  - _self_
+
+train:
+  component_hparams:
+    flexconv:
+      lr: 0.02
+      weight_decay: 1e-6
+    mamba:
+      lr: 5e-4
+      weight_decay: 0.05
+
+loader:
+  batch_size: 32
+
+model:
+  layer:
+    l_max: 59136
+
+optimizer:
+  lr: 0.01
+  weight_decay: 1e-4
+
+trainer:
+  max_epochs: 20
+  gradient_clip_val: 1.0
+
+scheduler:
+  num_warmup_steps: 4091
+  num_training_steps: 81820

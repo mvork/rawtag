@@ -1,0 +1,43 @@
+# @package _global_
+defaults:
+  - mtat/default
+  - /arch: pool-flexconv-flexconv
+  - _self_
+
+dataset:
+  sample_len: 29568
+
+loader:
+  batch_size: 32
+
+model:
+  layer:
+    l_max: 29568
+    kernel_omega_0: 175
+  center_layer:
+    l_max: 924
+    kernel_omega_0: 175
+  regularize:
+    enabled: true
+    log_summaries: true
+    params:
+      factor: 0.001
+      target: gabor+mask
+      method: together
+      fn: l2_relu
+      gauss_stddevs: 2.0
+  scale_omega_by_pool: true
+      
+
+optimizer:
+  lr: 0.02
+  weight_decay: 1e-6
+
+trainer:
+  max_epochs: 20
+  gradient_clip_val: 1.0
+
+scheduler:
+  num_warmup_steps: 4091
+  num_training_steps: 81820
+  

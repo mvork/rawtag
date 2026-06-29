@@ -1,0 +1,34 @@
+# @package _global_
+defaults:
+  - smnist/default
+  - /arch: pool-flexconv-flexconv
+  - _self_
+
+train:
+  component_hparams:
+    flexconv:
+      lr: 0.001
+      weight_decay: 0.1
+
+model:
+  pool: [7, 4, 4]
+  layer:
+    kernel_omega_0: 100.0
+    l_max: 784
+    causal: true
+  center_layer:
+    kernel_omega_0: 100.0
+    l_max: 7 
+    causal: true
+
+trainer:
+  max_epochs: 60
+  gradient_clip_val: 1.0
+
+optimizer:
+  lr: 0.001
+  weight_decay: 0.1
+
+scheduler:
+  num_warmup_steps: 3240
+  num_training_steps: 64800

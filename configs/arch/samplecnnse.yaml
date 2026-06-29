@@ -1,0 +1,22 @@
+# @package _global_
+# Architecture: SampleCNN + Squeeze-and-Excitation (Kim et al. 2018).
+# Param-matched to the 950K budget at (c1=47, c2=94, c3=188) → ~950K.
+#
+# Special baseline: backbone consumes raw audio directly (no encoder), and uses
+# a custom decoder head: Linear(c3) → BN → ReLU → Dropout(0.5) → Linear(N).
+# These overrides apply at the experiment top level (not under model.*).
+defaults:
+  - _self_
+
+encoder: id
+
+decoder:
+  _name_: samplecnn_head
+  dropout: 0.5
+
+model:
+  _name_: samplecnnse
+  d_model: 1
+  c1: 47
+  c2: 94
+  c3: 188

@@ -1,0 +1,32 @@
+# @package _global_
+defaults:
+  - /model: unet
+  - /model/layer@model.center_layer: bi_mamba
+  - override /model/layer@model.layer: s4d
+  - _self_
+
+model:
+  encoder_only: true
+  d_model: 28
+  n_layers: 1
+  pool: [4, 4, 4]
+  pool_mode: linear
+  expand: 2
+  ff: 0
+  cff: 0
+  prenorm: true
+  norm: batch
+  residual: R
+  transposed: true
+  dropout: 0.2
+  layer:
+    bidirectional: true
+    d_state: 64
+    n_ssm: 2
+    dropout: 0.0
+    tie_dropout: true
+    bandlimit: 0.05
+  center_layer:
+    d_state: 16
+    dropout: 0.0
+    headdim: 64

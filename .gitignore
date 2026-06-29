@@ -1,0 +1,29 @@
+# Python
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+*.so
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Datasets and figure inputs (provide locally; not committed)
+data/
+raw_data/
+mtat-probe-results/
+
+# Experiment outputs and generated artifacts
+outputs/
+wandb/
+wandb_metrics/
+slurm/
+lightning_logs/
+checkpoints/
+ckpts/
+*.ckpt
+images/
+plots/
+results/

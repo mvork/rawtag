@@ -1,0 +1,26 @@
+# @package _global_
+defaults:
+  - iso-flexconv
+  - _self_
+
+model:
+  d_model: 300
+  n_layers: 4
+  prenorm: true
+  norm: batch
+  dropout: 0.2
+  layer:
+    kernel_hidden_channels: 32
+    kernel_no_layers: 3
+    causal: false
+    dropout: 0.2
+    mask_lr: null
+  regularize: # set to false to disable aliasing regularizer
+    enabled: true
+    log_summaries: true
+    params:
+      factor: 0.001
+      target: gabor+mask
+      method: together
+      fn: l2_relu
+      gauss_stddevs: 2.0

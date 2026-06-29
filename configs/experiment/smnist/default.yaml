@@ -1,0 +1,46 @@
+# @package _global_
+defaults:
+  - /trainer: default
+  - /loader: default
+  - /dataset: mnist
+  - /task: multiclass_classification
+  - /optimizer: adamw
+  - /scheduler: cosine_warmup
+
+dataset:
+  permute: False
+
+task:
+  torchmetrics:
+    - Accuracy
+
+train:
+  monitor: val/Accuracy
+  mode: max
+  seed: 2222
+
+callbacks:
+  grad_norms:
+    _name_: grad_norms
+    log_every_n_epochs: 1
+  early_stopping:
+    monitor: ${train.monitor}
+    mode: ${train.mode}
+    patience: 6
+    min_delta: 0.001
+    verbose: True
+  periodic_checkpoint:
+    every_n_epochs: 5
+    save_top_k: -1
+    dirpath: "checkpoints/"
+    filename: "epoch-{epoch:03d}"
+    verbose: True
+
+encoder: linear
+
+decoder:
+  _name_: sequence
+  mode: pool
+
+loader:
+  batch_size: 50

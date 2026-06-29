@@ -1,0 +1,25 @@
+# @package _global_
+defaults:
+  - mtat/default
+  - /arch: iso-flexconv
+  - _self_
+
+loader:
+  batch_size: 16
+
+model:
+  layer:
+    l_max: 59136
+
+optimizer:
+  lr: 0.02
+  weight_decay: 1e-6
+
+trainer:
+  max_epochs: 20
+  gradient_clip_val: 1.0
+  accumulate_grad_batches: 2
+
+scheduler:
+  num_warmup_steps: 8184
+  num_training_steps: 163680

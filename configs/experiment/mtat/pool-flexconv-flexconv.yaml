@@ -1,0 +1,29 @@
+# @package _global_
+defaults:
+  - mtat/default
+  - /arch: pool-flexconv-flexconv
+  - _self_
+  
+dataset:
+  sample_len: 59136
+
+loader:
+  batch_size: 32
+
+model:
+  layer:
+    l_max: 59136
+  center_layer:
+    l_max: 924
+
+optimizer:
+  lr: 0.02
+  weight_decay: 1e-6
+
+trainer:
+  max_epochs: 20
+  gradient_clip_val: 1.0
+
+scheduler:
+  num_warmup_steps: 4091
+  num_training_steps: 81820

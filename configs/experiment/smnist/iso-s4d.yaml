@@ -1,0 +1,28 @@
+# @package _global_
+defaults:
+  - smnist/default
+  - /arch: iso-s4d
+  - _self_
+
+train:
+  component_hparams:
+    s4:
+      lr: 0.001
+      weight_decay: 0.01
+
+model:
+  layer:
+    l_max: 784
+    bidirectional: false
+
+optimizer:
+  lr: 0.001
+  weight_decay: 1e-4
+
+trainer:
+  max_epochs: 60
+  gradient_clip_val: 1.0
+
+scheduler:
+  num_warmup_steps: 3240
+  num_training_steps: 64800

@@ -1,0 +1,32 @@
+# @package _global_
+defaults:
+  - /model: unet
+  - /model/layer@model.center_layer: bi_mamba
+  - override /model/layer@model.layer: bi_mamba
+  - _self_
+
+model:
+  encoder_only: true
+  d_model: 24
+  n_layers: 1
+  pool: [4, 4, 4]
+  pool_mode: linear
+  expand: 2
+  ff: 0
+  cff: 0
+  prenorm: true
+  norm: batch
+  residual: R
+  transposed: true
+  dropout: 0.2
+  layer:
+    d_state: 16
+    dropout: 0.0
+    headdim: 48
+  center_layer:
+    d_state: 16
+    dropout: 0.0
+    headdim: 48
+  tokenizer:
+    _name_: dwconv_tokenizer
+    kernel_size: 8

@@ -1,0 +1,48 @@
+# @package _global_
+defaults:
+  - /model: unet
+  - /model/layer@model.center_layer: flexconv
+  - override /model/layer@model.layer: flexconv
+  - _self_
+
+model:
+  encoder_only: true
+  d_model: 47
+  n_layers: 1
+  pool: [4, 4, 4]
+  pool_mode: linear
+  expand: 2
+  ff: 0
+  cff: 0
+  prenorm: true
+  norm: batch
+  residual: R
+  transposed: true
+  dropout: 0.2
+  layer:
+    causal: false
+    kernel_hidden_channels: 32
+    kernel_no_layers: 3
+    mask_init_value: 0.075
+    dropout: 0.2
+    mask_lr: null
+    kernel_omega_0: 1295.61
+    l_max: 59136
+  center_layer:
+    causal: false
+    kernel_hidden_channels: 32
+    kernel_no_layers: 3
+    mask_init_value: 0.075
+    dropout: 0.2
+    mask_lr: null
+    kernel_omega_0: 1295.61
+    mask_lr: null
+  regularize: # set to false to disable aliasing regularizer
+    enabled: false
+    log_summaries: true
+    params:
+      factor: 0.001
+      target: gabor+mask
+      method: together
+      fn: l2_relu
+      gauss_stddevs: 2.0

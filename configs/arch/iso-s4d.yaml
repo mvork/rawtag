@@ -1,0 +1,19 @@
+# @package _global_
+defaults:
+  - /model: isotropic
+  - override /model/layer@model.layer: s4d
+  - _self_
+
+model:
+  d_model: 288
+  n_layers: 4
+  prenorm: true
+  norm: batch
+  dropout: 0.0
+  layer:
+    dropout: 0.2
+    fft_backend: auto
+    bidirectional: glu
+    n_ssm: 2
+    wd: 0.0
+    bandlimit: 0.1

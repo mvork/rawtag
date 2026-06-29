@@ -1,0 +1,32 @@
+_name_: s4
+d_state: 64
+channels: 1
+bidirectional: false
+gate: null
+gate_act: id
+bottleneck: null
+activation: gelu
+mult_act: null
+final_act: glu
+postact: null
+initializer: null
+weight_norm: false
+tie_dropout: ${oc.select:model.tie_dropout,null}
+layer: fftconv
+mode: nplr
+init: legs 
+measure: null
+rank: 1
+dt_min: 0.001
+dt_max: 0.1
+dt_transform: softplus
+lr:
+  dt: 0.001
+  A: 0.001
+  B: 0.001
+wd: 0.0
+n_ssm: 1
+drop_kernel: 0.0
+deterministic: false
+l_max: ${oc.select:dataset.__l_max,null}
+verbose: true

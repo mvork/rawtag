@@ -1,0 +1,29 @@
+# @package _global_
+defaults:
+  - /model: unet
+  - /model/layer@model.center_layer: bi_mamba
+  - override /model/layer@model.layer: bi_mamba
+  - _self_
+
+model:
+  encoder_only: true
+  d_model: 32
+  n_layers: 1
+  pool: [4, 4, 4]
+  pool_mode: linear
+  expand: 2
+  ff: 0
+  cff: 0
+  prenorm: true
+  norm: batch
+  residual: R
+  transposed: true
+  dropout: 0.2
+  layer:
+    d_state: 16
+    dropout: 0.0
+    headdim: 64   # divides outer d_inner 48/96/192 (2·d, 4·d, 8·d at d=24)
+  center_layer:
+    d_state: 16
+    dropout: 0.0
+    headdim: 64   # divides center d_inner 384 (16·d at d=24): 384/48 = 8 heads

@@ -1,0 +1,10 @@
+# @package _global_
+train:
+  interval: epoch
+  monitor: ??? # must be specified
+scheduler:
+  _name_: plateau
+  mode: ${train.mode}
+  factor: 0.2
+  patience: 20
+  min_lr: 0.0

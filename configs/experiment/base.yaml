@@ -1,0 +1,19 @@
+# @package _global_
+defaults:
+  - /trainer: default
+  - /loader: default
+  - /dataset: mnist
+  - /task: multiclass_classification
+  - /optimizer: adamw
+  - /scheduler: plateau
+  - /model: isotropic
+
+train:
+  monitor: val/accuracy
+  mode: max
+
+encoder: linear
+
+decoder:
+  _name_: sequence
+  mode: pool

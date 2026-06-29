@@ -1,0 +1,67 @@
+# @package _global_
+defaults:
+  - /trainer: default
+  - /loader: default
+  - /dataset: sc
+  - /task: multiclass_classification
+  - /optimizer: adamw
+  - /scheduler: cosine_warmup
+
+dataset:
+  mfcc: False
+  all_classes: True
+
+task:
+  torchmetrics:
+    - Accuracy
+
+train:
+  monitor: val/Accuracy
+  mode: max
+  seed: 2222
+
+callbacks:
+  grad_norms:
+    _name_: grad_norms
+    log_every_n_epochs: 1
+  grad_norm_probe:
+    _name_: grad_norm_probe
+    log_every_n_steps: 500
+  activation_routing:
+    _name_: activation_routing
+    log_every_n_epochs: 1
+    num_batches: 4
+  early_stopping:
+    monitor: ${train.monitor}
+    mode: ${train.mode}
+    patience: 6
+    min_delta: 0.001
+    verbose: True
+  periodic_checkpoint:
+    every_n_epochs: 5
+    save_top_k: -1
+    dirpath: "checkpoints/"
+    filename: "epoch-{epoch:03d}"
+    verbose: True
+  best_test_checkpoint:
+    monitor: test/clip_pr_auc
+    mode: max
+    save_top_k: 1 # keep only the best; overwrite when beaten
+    save_last: False
+    dirpath: "checkpoints/"
+    filename: "best-test_clip_pr_auc"
+    auto_insert_metric_name: False
+    verbose: True
+  mamba_internals:
+    _name_: mamba_internals
+    log_every: 500
+    max_clips: 8
+
+encoder: linear
+
+decoder:
+  _name_: sequence
+  mode: pool
+
+loader:
+  batch_size: 16

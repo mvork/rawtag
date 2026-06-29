@@ -1,0 +1,20 @@
+# SeparableFlexConv layer with MAGNet kernel + Gaussian receptive-field mask.
+# layer from Romero et al. 2022.
+_name_: flexconv
+kernel_type: MAGNet
+kernel_no_layers: 3
+kernel_hidden_channels: 32
+kernel_omega_0: 1295.61
+kernel_size: same
+conv_use_fft: true
+causal: true
+chang_initialize: true
+mask_type: gaussian
+mask_init_value: 0.075
+mask_learn_mean: false
+mask_dynamic_cropping: true
+mask_threshold: 0.1
+mask_temperature: 0.0
+fft_backend: auto
+dropout: 0.2
+mask_lr: null

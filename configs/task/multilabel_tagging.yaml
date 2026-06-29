@@ -1,0 +1,6 @@
+_name_: mtat
+loss: binary_cross_entropy
+metrics:
+  - roc_auc_multilabel
+  - pr_auc_multilabel
+torchmetrics: null

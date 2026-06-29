@@ -1,0 +1,30 @@
+# @package _global_
+defaults:
+  - mtat/default
+  - /arch: iso-bimamba
+  - _self_
+
+loader:
+  batch_size: 16
+
+model:
+  layer:
+    l_max: 59136
+
+train:
+  component_hparams:
+    mamba:
+      lr: 5e-4
+      weight_decay: 0.05
+
+optimizer:
+  lr: 0.01
+  weight_decay: 0.05
+
+trainer:
+  max_epochs: 20
+  gradient_clip_val: 1.0
+
+scheduler:
+  num_warmup_steps: 8184
+  num_training_steps: 163680

@@ -1,0 +1,17 @@
+# @package _global_
+defaults:
+  - sc-raw/default
+  - /arch: pool-bimamba-bimamba
+  - _self_
+
+optimizer:
+  lr: 0.01
+  weight_decay: 0.05
+
+trainer:
+  max_epochs: 40
+  gradient_clip_val: 1.0
+
+scheduler:
+  num_warmup_steps: 3060
+  num_training_steps: 61200

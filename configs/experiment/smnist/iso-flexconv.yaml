@@ -1,0 +1,24 @@
+# @package _global_
+defaults:
+  - smnist/default
+  - /arch: iso-flexconv
+  - _self_
+
+model:
+  layer:
+    l_max: 784
+    kernel_omega_0: 2976.49
+    dropout: 0.1
+    causal: true
+
+optimizer:
+  lr: 0.01
+  weight_decay: 1e-6
+
+trainer:
+  max_epochs: 60
+  gradient_clip_val: 1.0
+
+scheduler:
+  num_warmup_steps: 3240
+  num_training_steps: 64800

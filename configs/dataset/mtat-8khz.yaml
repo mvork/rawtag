@@ -1,0 +1,6 @@
+# dataset.sample_len=29568 (and dataset.data_dir)
+_name_: mtat
+data_dir: ???
+target_sr: null
+sample_len: 29568
+__l_max: 232000

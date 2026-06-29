@@ -1,0 +1,33 @@
+# @package _global_
+defaults:
+  - mtat/default
+  - /arch: exp/pool-bimamba-dwconv-bimamba
+  - _self_
+
+loader:
+  batch_size: 32
+
+optimizer:
+  lr: 0.01
+  weight_decay: 1e-4
+
+train:
+  component_hparams:
+    mamba:
+      lr: 5e-4
+      weight_decay: 0.05
+
+trainer:
+  max_epochs: 20
+  gradient_clip_val: 1.0
+
+scheduler:
+  num_warmup_steps: 4091
+  num_training_steps: 81820
+
+callbacks:
+  tokenizer_probe:
+    _name_: tokenizer_probe
+    log_every_n_epochs: 1
+    num_batches: 1
+    dump_every_n_epochs: 5

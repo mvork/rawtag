@@ -1,0 +1,3 @@
+grad_norms:
+  _name_: grad_norms
+  log_every_n_epochs: 1

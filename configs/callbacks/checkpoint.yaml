@@ -1,0 +1,9 @@
+model_checkpoint:
+  monitor: ${train.monitor}
+  mode: ${train.mode}
+  save_top_k: 1 
+  save_last: True 
+  dirpath: "checkpoints/"
+  filename: ${train.monitor}
+  auto_insert_metric_name: False
+  verbose: True

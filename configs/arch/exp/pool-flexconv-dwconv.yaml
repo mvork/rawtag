@@ -1,0 +1,29 @@
+# @package _global_
+defaults:
+  - /model: unet
+  - override /model/layer@model.layer: flexconv
+  - _self_
+
+model:
+  encoder_only: true
+  d_model: 32
+  n_layers: 1
+  pool: [4, 4, 4]
+  pool_mode: linear
+  expand: 2
+  ff: 
+  cff: 0
+  prenorm: true
+  norm: batch
+  residual: R
+  transposed: true
+  dropout: 0.2
+  layer:
+    dropout: 0.1
+    kernel_no_layers: 4
+  center_layer:
+    _name_: id
+    dropout: 0.0
+  tokenizer:
+    _name_: dwconv_tokenizer
+    kernel_size: 8
